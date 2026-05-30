@@ -1,0 +1,92 @@
+{
+  "company_id": "default_company",
+  "company_name": "Demo CNC Shop",
+  "machines": [
+    {
+      "id": "mill-3ax-01",
+      "name": "3-Axis CNC Mill",
+      "type": "cnc_3axis",
+      "axes": 3,
+      "envelope_x_mm": 500,
+      "envelope_y_mm": 400,
+      "envelope_z_mm": 300,
+      "tightest_tolerance_mm": 0.025,
+      "surface_finish_ra_min": 0.8,
+      "hourly_rate_usd": 85,
+      "materials_supported": ["aluminum", "mild_steel", "stainless_steel", "brass", "copper", "plastic"],
+      "can_do_undercuts": false,
+      "notes": "Haas VF-2 equivalent. Workhorse for prismatic parts."
+    },
+    {
+      "id": "mill-5ax-01",
+      "name": "5-Axis CNC Mill",
+      "type": "cnc_5axis",
+      "axes": 5,
+      "envelope_x_mm": 400,
+      "envelope_y_mm": 350,
+      "envelope_z_mm": 250,
+      "tightest_tolerance_mm": 0.010,
+      "surface_finish_ra_min": 0.4,
+      "hourly_rate_usd": 150,
+      "materials_supported": ["aluminum", "mild_steel", "stainless_steel", "titanium", "inconel", "brass"],
+      "can_do_undercuts": true,
+      "notes": "DMU 50. Used for complex aerospace parts and undercuts."
+    },
+    {
+      "id": "lathe-01",
+      "name": "CNC Lathe",
+      "type": "lathe",
+      "axes": 2,
+      "max_diameter_mm": 300,
+      "max_length_mm": 600,
+      "tightest_tolerance_mm": 0.010,
+      "surface_finish_ra_min": 0.4,
+      "hourly_rate_usd": 65,
+      "materials_supported": ["aluminum", "mild_steel", "stainless_steel", "brass", "copper", "plastic"],
+      "can_do_undercuts": false,
+      "notes": "Mazak QT. For rotational parts."
+    }
+  ],
+  "materials": {
+    "aluminum": {
+      "density_g_cm3": 2.70,
+      "cost_per_kg_usd": 4.50,
+      "machinability_index": 1.0
+    },
+    "mild_steel": {
+      "density_g_cm3": 7.85,
+      "cost_per_kg_usd": 1.20,
+      "machinability_index": 0.65
+    },
+    "stainless_steel": {
+      "density_g_cm3": 7.90,
+      "cost_per_kg_usd": 3.80,
+      "machinability_index": 0.50
+    },
+    "titanium": {
+      "density_g_cm3": 4.43,
+      "cost_per_kg_usd": 35.00,
+      "machinability_index": 0.25
+    },
+    "inconel": {
+      "density_g_cm3": 8.44,
+      "cost_per_kg_usd": 55.00,
+      "machinability_index": 0.15
+    },
+    "brass": {
+      "density_g_cm3": 8.50,
+      "cost_per_kg_usd": 5.50,
+      "machinability_index": 1.20
+    },
+    "copper": {
+      "density_g_cm3": 8.96,
+      "cost_per_kg_usd": 7.00,
+      "machinability_index": 0.90
+    },
+    "plastic": {
+      "density_g_cm3": 1.20,
+      "cost_per_kg_usd": 2.00,
+      "machinability_index": 1.50
+    }
+  }
+}

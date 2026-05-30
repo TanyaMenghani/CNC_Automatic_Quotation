@@ -1,0 +1,33 @@
+version: "3.9"
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: cnc_user
+      POSTGRES_PASSWORD: cnc_password
+      POSTGRES_DB: cnc_platform
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: postgresql://cnc_user:cnc_password@db:5432/cnc_platform
+      SECRET_KEY: dev-secret-key
+      UPLOAD_DIR: /app/data/uploads
+      DEBUG: "true"
+    volumes:
+      - .:/app
+      - upload_data:/app/data/uploads
+    depends_on:
+      - db
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+
+volumes:
+  postgres_data:
+  upload_data:
